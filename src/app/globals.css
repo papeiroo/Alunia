@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   CSS Custom Properties – Luxury Satin Theme
+───────────────────────────────────────────────────────────── */
+:root {
+  --purple-primary:   #4A0E8F;
+  --purple-dark:      #1a0530;
+  --purple-mid:       #2d0a52;
+  --gold-primary:     #C9A84C;
+  --gold-light:       #fde68a;
+  --cream:            #faf7f0;
+  --text-primary:     #f5f0ff;
+  --text-secondary:   #c4a8ff;
+  --text-muted:       #8b5cf6;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-accent:  'Playfair Display', Georgia, serif;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Base Reset & Global Styles
+───────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--purple-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Scrollbar – Luxury Styling
+───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--purple-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-primary);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Typography
+───────────────────────────────────────────────────────────── */
+.font-display { font-family: var(--font-display) !important; }
+.font-accent  { font-family: var(--font-accent) !important; }
+.font-body    { font-family: var(--font-body) !important; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Luxury UI Components
+───────────────────────────────────────────────────────────── */
+
+/* Gold divider line */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+  margin: 2rem 0;
+}
+
+/* Satin card surface */
+.card-satin {
+  background: linear-gradient(135deg, rgba(74,14,143,0.4) 0%, rgba(26,5,48,0.6) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.card-satin:hover {
+  border-color: rgba(201,168,76,0.5);
+  box-shadow: 0 8px 32px rgba(74,14,143,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+  transform: translateY(-2px);
+}
+
+/* Gold shimmer button */
+.btn-gold {
+  background: linear-gradient(135deg, #C9A84C 0%, #fde68a 50%, #C9A84C 100%);
+  background-size: 200% 100%;
+  color: #1a0530;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background-position: 100% 0;
+  box-shadow: 0 4px 24px rgba(201,168,76,0.4);
+  transform: translateY(-1px);
+}
+
+/* Purple outline button */
+.btn-outline-gold {
+  background: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline-gold:hover {
+  background: var(--gold-primary);
+  color: var(--purple-dark);
+  box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+}
+
+/* Price tag */
+.price-main {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+}
+
+.price-original {
+  font-size: 1rem;
+  color: rgba(196,168,255,0.5);
+  text-decoration: line-through;
+}
+
+/* Badge */
+.badge-sale {
+  background: linear-gradient(135deg, #7c22ff, #4A0E8F);
+  color: #fde68a;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+
+.badge-new {
+  background: linear-gradient(135deg, #C9A84C, #fde68a);
+  color: #1a0530;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+/* Product image container with hover overlay */
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(74,14,143,0.2), rgba(26,5,48,0.4));
+}
+
+.product-img-wrap img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-img-wrap:hover img {
+  transform: scale(1.06);
+}
+
+/* Satin overlay on hero */
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 5, 48, 0.3) 0%,
+    rgba(26, 5, 48, 0.0) 30%,
+    rgba(26, 5, 48, 0.0) 60%,
+    rgba(26, 5, 48, 0.95) 100%
+  );
+}
+
+/* Gold text effect */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #fde68a 50%, #C9A84C 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Input styling */
+.input-luxury {
+  background: rgba(74,14,143,0.2);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  transition: border-color 0.3s;
+  outline: none;
+  width: 100%;
+}
+
+.input-luxury::placeholder {
+  color: rgba(196,168,255,0.4);
+}
+
+.input-luxury:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.1);
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(74,14,143,0.3) 25%,
+    rgba(201,168,76,0.1) 50%,
+    rgba(74,14,143,0.3) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* Toast notifications */
+.toast-luxury {
+  background: linear-gradient(135deg, #2d0a52, #4A0E8F) !important;
+  border: 1px solid rgba(201,168,76,0.3) !important;
+  color: #f5f0ff !important;
+}
+
+/* Sticky header blur */
+.header-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(26, 5, 48, 0.85);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Animation Utilities
+───────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.30s; }

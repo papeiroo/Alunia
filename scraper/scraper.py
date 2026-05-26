@@ -293,9 +293,11 @@ def parse_product_list(html: str) -> list[str]:
     """Extract product URLs from a category listing page."""
     soup = BeautifulSoup(html, "html.parser")
     urls = []
-    for a in soup.select("article.product-miniature a.product-thumbnail, h3.product-title a, .product-title a"):
+    # Broad selector — catch any <a> on the page
+    for a in soup.find_all("a", href=True):
         href = a.get("href", "")
-        if href and "/p" in href:
+        # gobli.pl product URLs end with -p{digits} e.g. /nazwa-produktu-p12345
+        if href and re.search(r'-p\d+', href):
             full = resolve_url(href)
             if full not in urls:
                 urls.append(full)
@@ -759,7 +761,7 @@ async def main():
 
     proxy = os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
 
-    connector = aiohttp.TCPConnector(limit=MAX_WORKERS * 2, ttl_dns_cache=300)
+    connector = aiohttp.TCPConnector(limit=MAX_WORKERS * 2, ttl_dns_cache=300, ssl=False)
     async with aiohttp.ClientSession(connector=connector) as session:
         client  = GobliClient(session)
         scraper = GobliScraper(client)

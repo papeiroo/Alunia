@@ -313,7 +313,7 @@ function ProductDetails({ product }: { product: Awaited<ReturnType<typeof getPro
           <div className="mt-6 card-satin p-4 text-xs space-y-1">
             <p className="text-gold-500 font-semibold tracking-wider uppercase mb-2">Producent</p>
             <p className="text-purple-300">{product.producer.name}</p>
-            <p className="text-purple-400">{product.producer.address}, {product.producer.city}</p>
+            <p className="text-purple-400">{product.producer.address}</p>
             <p className="text-purple-400">{product.producer.email}</p>
           </div>
         )}
